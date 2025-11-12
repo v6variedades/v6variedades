@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>V6 Variedades</title>
+<meta name="description" content="V6 Variedades — Loja Douradense com produtos variados, enfeites, presentes, dia a dia e brinquedos.">
+<style>
+  :root{
+    --primary:#ee4d2d; /* shopee orange */
+    --bg:#fff7f3;
+    --card:#ffffff;
+    --text:#222;
+    --muted:#666;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+  header{background:var(--primary);padding:18px 12px;text-align:center;color:#fff}
+  header h1{margin:0;font-size:22px}
+  header p{margin:6px 0 0;color:#ffe9e6;font-size:14px}
+
+  main{max-width:1200px;margin:18px auto;padding:0 12px}
+  .produtos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px}
+  .produto{background:var(--card);border-radius:12px;padding:12px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .produto img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+  .produto h3{font-size:15px;margin:10px 0 6px}
+  .produto p{font-size:13px;color:var(--muted);height:44px;overflow:hidden;margin:0}
+  .preco{font-weight:800;color:var(--primary);margin:8px 0}
+  .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:8px 12px;background:var(--primary);color:#fff;border-radius:8px;border:0;cursor:pointer;font-weight:800;text-decoration:none}
+  .btn.white{background:#fff;color:var(--primary);border:1px solid rgba(0,0,0,.06)}
+
+  footer{margin-top:22px;text-align:center;padding:14px;background:var(--card);color:var(--muted);border-top:4px solid rgba(0,0,0,.03)}
+
+  /* overlay produto */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:9999;padding:18px}
+  .panel{width:100%;max-width:1100px;background:var(--card);border-radius:10px;padding:16px;max-height:94vh;overflow:auto}
+  .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;background:transparent;padding-bottom:8px}
+  .back{background:transparent;border:0;color:var(--primary);font-weight:800;cursor:pointer;font-size:16px}
+  .detalhesWrap{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;justify-content:center;margin-top:8px}
+  .carousel{position:relative;width:560px;max-width:100%;overflow:hidden;border-radius:8px}
+  .carousel-inner{display:flex;transition:transform .35s ease}
+  .carousel-inner img{width:560px;max-width:100%;height:360px;object-fit:cover}
+  .arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.95);color:var(--primary);border:0;width:44px;height:44px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px}
+  .arrow.left{left:8px}.arrow.right{right:8px}
+  .thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+  .thumbs img{width:86px;height:64px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid transparent}
+  .thumbs img.active{border-color:var(--primary)}
+  iframe{width:560px;max-width:100%;height:320px;border-radius:8px;border:0;margin-top:12px}
+
+  .form{background:var(--card);padding:14px;border-radius:10px;width:360px;max-width:100%;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .form h2{margin:0 0 6px}
+  label{display:block;font-weight:700;color:var(--text);margin-top:8px}
+  select,input,textarea{width:100%;padding:10px;border:1px solid #eee;border-radius:8px;margin-top:6px}
+  .comprar{margin-top:14px;background:var(--primary);color:#fff;padding:14px;border-radius:10px;border:0;cursor:pointer;font-weight:900;font-size:16px}
+  .comprar:hover{opacity:.98}
+
+  /* contact form at bottom */
+  .contact{margin-top:26px;background:#fff;padding:18px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:800px){.row{grid-template-columns:1fr} .carousel-inner img{height:240px} iframe{height:200px}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>V6 Variedades</h1>
+  <p>Loja Douradense com produtos variados, enfeites, presentes, dia a dia e brinquedos.</p>
+</header>
+
+<main id="main" class="produtos" aria-live="polite"></main>
+
+<footer>
+  <div style="max-width:1100px;margin:0 auto;padding:8px 12px">
+    <p>© 2025 V6 Variedades — Pronta entrega em toda Dourado/SP</p>
+    <div class="contact">
+      <h3>Fale conosco</h3>
+      <form id="contactForm">
+        <div class="row">
+          <input id="cname" placeholder="Seu nome" required />
+          <input id="cphone" placeholder="Telefone (ex: 16 9xxxx-xxxx)" required />
+        </div>
+        <input id="cemail" placeholder="E-mail (opcional)" />
+        <textarea id="cmessage" rows="4" placeholder="Mensagem..."></textarea>
+        <div style="margin-top:8px">
+          <button class="comprar" type="button" id="sendContact">Enviar mensagem (WhatsApp)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</footer>
+
+<!-- overlay produto -->
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="panel" role="dialog" aria-modal="true">
+    <div class="topbar">
+      <button class="back" id="btnBack">← Voltar</button>
+      <div id="overlayTitle" style="font-weight:900;font-size:16px"></div>
+    </div>
+
+    <div class="detalhesWrap">
+      <div style="max-width:640px;width:100%">
+        <div class="carousel">
+          <button class="arrow left" id="prevBtn">&#10094;</button>
+          <div class="carousel-inner" id="carouselInner"></div>
+          <button class="arrow right" id="nextBtn">&#10095;</button>
+        </div>
+        <div class="thumbs" id="thumbs"></div>
+        <iframe id="videoEmbed" src="" allowfullscreen title="Vídeo do produto"></iframe>
+      </div>
+
+      <div class="form" role="region" aria-label="Formulário de pedido">
+        <h2 id="detailName">Produto</h2>
+        <div class="preco" id="detailPrice">R$ 0,00</div>
+        <div id="detailDesc" style="color:#444"></div>
+
+        <label for="optModelo">Modelo</label>
+        <select id="optModelo"><option>Padrão</option></select>
+
+        <label for="optCor">Cor</label>
+        <select id="optCor"><option>N/A</option></select>
+
+        <label for="optTamanho">Tamanho</label>
+        <select id="optTamanho"><option>Único</option></select>
+
+        <label for="optNumero">Observação / Número</label>
+        <input id="optNumero" placeholder="Ex: 42 (opcional)" />
+
+        <label for="optQuantidade">Quantidade</label>
+        <input id="optQuantidade" type="number" min="1" value="1" />
+
+        <button class="comprar" id="btnPedir">► Pedir Agora (WhatsApp)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================
+   PRODUTOS: EDITE AQUI
+   Cada produto tem: id, name, price (string), desc, images (array of URLs), video (optional)
+   Para editar em bloco de notas, altere os valores abaixo.
+   ========================= */
+const products = [
+  { id:'p01', name:'Papai Noel Vermelho - Enfeite Com Sino 13cm x 24,5cm', price:'41.90', desc:'Encante seu Natal com o charme deste Papai Noel decorativo.', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEik0x56ecgGxdXcMedYzUQlc820J9tyGGGVRDwZmE1hAPgGXo8Z6W7J0EZ4LwBgAoPa5WOnDTQGEqkbE9A1nB3NPNFDlAPNHs9ftlyNv85i_66KaKlIgUmm-vY21WF6HCn5Oh6wp_9eSE8B1U_nxVPO1qwaOmdklF4qpIs4-l62Nzw2AajkamGMtOz1ZpqO/s320/241067.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhWOHTU8tLD4ZljC5U14vYRIDoleZCraxjEcznEY_v4rBG7S_6sMQgITU2J5nBGJszZ85mYBSumg-SegG8rYItFkCxcrop-4MCGDSvMc24NR-PEdRm12h8oZQBUQvwwMO9Gc3ZmuHUDIwudJNRKkYDXKkQUEj5r88FX-Ms7T6bnxuPLXfCXsocm_kmVXrfs/s320/241270.jpg?w=1200&q=80',
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEht18tlryPynVgIwhVOss5dZ0Sc8EILSo5BhcUsRoxLPTx8PVJZawfBTtxqm0buM9dEYxu6t2whPbbRH9wWLpBYOEboON_O7MNtyo7qzQ-1rxG3lTxs8T86-W1ouRsCbIbe6EMUTd43PQE9FNjnrgF63RuQLoNuxncALLDYbOeI8pYXZ9FggAEwOu_bHTWs/s320/241267.jpg?w=1200&q=80',
+   
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiY8tipZkUY18aGd4ZVMo4SDsIrkrd4yh2GtK8GwPfESBnvVM-C4fSgeK61CZpwdybzOuJO_ux1mCzKSYcewfsb9jfU6I_SbcB076_W1GqhaWY-GOeSXVbOILGAwA4i1wkLJXCyvUjWJ0pfLBeeiP-PDFhmKIQp2VtFhXjIaRuArIg4TasYzaSXVua2934u/s320/241286.jpg?w=1200&q=80',
+
+  ]},
+  { id:'p02', name:'Papai Noel Bege - Enfeite Com Sino 13cm x 24,5cm', price:'41.90', desc:'Encante seu Natal com o charme deste Papai Noel decorativo.', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgXD2VLZ1xZw1I3S4lxTupI0ayibi0ZyFEBNsr1udXgOyuU2QUwaRlbCZoRTqqc9VcdNbm1bTYu0nZL5oVTaqbrF1sB_EiXoJ2BSiFg-LyhYMz9AqmnfQ-7AbvKSavwgbU7JgNImGXp-nccqPTVUXYGnNaC6AaQzSSYvFKUjHRZaW5YfycEEkcDhNiX6izX/s320/241066.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgFklDl2IaKMTI1GHxeDLB04D2u9BvS6a3wCXTZteNMLKLbpPyAeqC_DqOEyy6PST6HSyArhp1AD2r1VmUzZOqPwB6N2aU0p6C3FttXM3t2sQ6zsa2osy83sYjmbfyWiqbF2gjh1-MCtmpqbc3dtVi8dW78RjgzDJZz2YbxcOjUFqiQidAY4VY91U-1bDhF/s320/241249.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj6QVAbrewQqjQ72ZjLgdyrj70La1k9yrhxBdtjLQlRMyFFS7VCsKyebuMq91yrPO4zLfnEDXQscfHc0YRVYP0eTXKwYGEHxVzy9o98k6GnkkltTS7XSYPfh-JKhXdnUKx9ZH7uTRnzuGuZH7CiMRBDzIb12ccoBvVJhZL-eWMlTJ3bY2F_eHMcyyGhU2bC/s320/241256.jpg?w=1200&q=80',
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiV8MvV9tiG2x3QRDQ36Vem_y81nUgQXkUr9aSuNm2swCcYN4_oHU8IgQmMyNi3wUO2myoIPlHBSpWO73hV45oshVs21jhi8vKzX45dxDAazQtLZ1JV6viikW7e4NZOsQanLU80zrQW2NgFoDBR2ky0otenk_fHfsSmfhwWx_MLaOhuouQmkI0gOtWceFUy/s320/241257.jpg?w=1200&q=80',
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhrRBtbQ9xUdd3UJL5uRYGY_bNaJBivjuRO21QcrhZI34qxYI-GgR0VBsXrVvrTGtjxeTEmpVD9TnsUp_j6JZb87vmDTtVVa2vwqrwfA_q1j8bNWlWFNy5AftoYTh0C2cS6VRQvl7wp9Jd63xBk7FHtZn-GLG1I_TUy-lw-ReVqGCtsir9pbEBlEI0a_phI/s320/241258.jpg?w=1200&q=80',
+  ]},
+  { id:'p03', name:'Adesivos de Natal - Animais da Floresta', price:'8.99', desc:'Dê um toque mágico e criativo ao seu Natal.', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEixrFjFoiM4blVFTuXoEhFFa_Hnx-ls01B43lNgPr4hMHPvTHdD6naGfk68f01btJINEQFdDXR3QPuiLNMxUHTPYXshX-XaU1t45ow11rKcn8qdsTLeHRumZJ9V4q2CdDI9AjH2kKqRKm0eF3SUSiNzQBJfV3_MJTGymzM6PP5wcE5XgQrwljUFPfv-my0U/s320/241065.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgpp-4bvoQE1lw3qJtymcmuJll34XDM4p80GyusAfU6U_cOwIUm0zu3MlhT1SQhkYHfpuqpu-3lo_F-rn5SpH_OITXHWKecVPRpML9qSYd5sEgAjt43vMHKAKhMi0bSJyTwhsln_VA-BNe3pHR3miSWWUJqEs96CsK79jK6yI3BEyKUOFqYqljbKOl9LV5-/s320/242118.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZkyWXzEOn5PQnD9tNoE5G03CrNCMZEdZr7w3nPFntXIxvF1hqJmO4Wwe6xKlz8jWcgqIXKEkgqJTO3O4s1W47S9PaMxx38HpqY7RSlFY3xtl7xQba9TvsnGCC_sfJIRklUoRnUSwciuCgyAykXOTkrZysbiWF6wxdiGa87O1YqhKHmTZCbeZFU0CoHwsz/s320/242119.jpg?w=1200&q=80'
+  ]},
+  { id:'p04', name:'Adesivos de Natal - Animais do Polo Norte', price:'8.99',desc:'Dê um toque mágico e criativo ao seu Natal.', images:[
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggaAyPTWYnUv9v1tmqsjZE6QBlcaDJ5DGftRAR3ZEbCHI3E9DhIZACbIrD3o1o3I6Z97UdohL9pby3HzFwtihBWYMs3BUNUlt7vrRuXWQSUuqYMLmPBjAEmI8mBgsS3emXL7ex-dww_95rXHaZPSV-xph53idcO1i2_YEIZXCvNkGsEZ3seudaLxfplvmw/s320/241064.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEildb3BqgYKVv8Jo3Gb774XPRSqxrgmITKBP2D1wZ05-8oOPHPDefRMSzjOxHNfjscoop3H8-FWSpm05B8F0ZUw-Rnq760fh3voZ7DzSdQoM8z2NsYY-7USnmcZfT3_ngPdcsQojnhESsLElMb32kfo4ZUFZUUVZx4aydd9uTedi1kyO39BxPEymbFSfOEX/s320/242123.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhbwwzQzqfqcX0c0bEAJEYGcLu4EBvPvQXvRapUr6kQvZo-sroz66lcL-dCREDtdjy5u6tNG8PKri0urRu0XZtalYGEoktDajlSrrP1D3-ItgA27_r-jfRsQnLFE0TEN7QlNioFKOhDfQqKWsOQaZAmp5rv1pXY3gGFG5XKTZoo1GOnmEOHE6ecOS4Xt9fn/s320/242124.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg5uSgbDCRAJltXFRfNxo2zWJ91dSik1AyWIFpXNOGwkPAM-NL_AWgh7c2v0Rs5QKpfBvpFz7jOmWsaHjoXD_lHMtv_7gZDaIzaPNHNN9loAD6rDdF327zMqtf7sxymPZuNriijhP-tiW4vzDiy4sVND1fHwJNtqKvaxqvR6hyphenhyphenWXocG_8Ylehoo6MLQYqRG/s320/242125.jpg?w=1200&q=80'
+  ]},
+  { id:'p05', name:'Adesivos de Natal - Papai Noel', price:'8.99', desc:'Dê um toque mágico e criativo ao seu Natal.', images:[
+    
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjFzkzW8kf9HlPp6yNp045X8sx_yaeHxkOFeVVZf9pG5avW7BiCyQ4JoML628cMk9EDuYH3dlVn0Is84qePZm80JkQ_UDjHiioWIODiLZjuEzgcw2YWlQTcKv3vreR3mYsg6FoAKj6tV4iyXT62sbvSp-wxFr7lIuNfMvwcxW1RzTcBYoEHFl-TIl_aF6hyphenhyphen/s320/241063.jpg?w=1200&q=80',
+  'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3lzT6RPv1Wcb290Ago6woErU8FznG7vDSxI2WHmdnSYbEbIgNeYjj83RgSL_V_Y4C7gPkDscGsntqaor_ewI-p7JA9L_N23PypNz98urSADij7BSv2swgujj0kzVbYA0xD1Q8xKhU10ovYaDcvKG2jFDz_T3EoZutKYluCB5DeF_7UW6Rz0P8D2HPOtiS/s320/242113.jpg?w=1200&q=80',
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgBwQ-21DxBiuD2PMRFWNlTnqNOK94gbL27eUbbi2fIKGFMrmxP65LSqlS3dvAOrfqLB3qnapzLbBDJOsA-PdX6CfgrrzYs5pnGNUivKtk9YB4dORVxIOP7LUZ16Hr0V3hxVhVKl7SRg7br31PLBLfVYGUjKP6O1z5qeli73UE8s0GvA22J-t3OkKcRIqZ1/s320/242114.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh84ZzOgNDSJqYr2uX7OmVd8S3rXvAhmm6pk7QoBeRickn2NN512q8XdAnJgvHoFzjlsd1yIvcGi4KFwzyKRMORn3mEokIdMndMCwf-DWok2pSzW8iJ5OVEfe8ZtNNKYiJ4p1WihYJzxvWFi5O-jvNPDuhB0V1DDwSMo16gPpECe3k_wNXbJLQkfZ5PMLEf/s320/242115.jpg?w=1200&q=80'
+  ]},
+  { id:'p06', name:'Adesivos de Natal - Biscoitos de Natal', price:'8.99', desc:'Dê um toque mágico e criativo ao seu Natal.', images:[
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEia_G2SPAIsbNJQFSxfJNOi-EL59F57RCO4S3d0PUUOJNyMe58GxhPcD-APqg7jl9Udh9_faGpMszLbGolBtXuAWj6uLO66oaI7fmEyuazxZ72tV0IVmnDdgjiD-A7Rg9ASFzbN6l1nw_NDnt5BChZNjGb3ksZG_-cT85jPeQlzQydHayGP3mxK7w8Ms4f9/s320/241062.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjMnnQpCgi7ZkQCTN3A-to8sTiu5Hgn9oPpAUOoNPAoImDOCrzQH5Wb6R6l_qCD9Ci_-gHeJe2IhCPlbiu7GPyM7ooVvEpL6ewNykaB-JuEFiDPOIpWtDQv-Ky_rGYAaxEMUXYdqknBBrojMtreYzwWfGdQ-6lYUInvhAbZeUPWXZcLlpeUeObXN20w9Xfg/s320/242120.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh952CHbqYG9WfJvRPHk2snUtGrQncaAi7HxbUP55RQtkO7pFMUIcXUYzrrfPGZPagf40FT3_SrYWeWCifPJhgkIyRCeYF6fvlURA0cON7CmKC-XGtyIm7MDgYf6rhC7EExGkzSlDLtfb17YXWVqqxe7m9l7ovCaAiJkBOCDSnzEeteyTA2Pa92QNqha_sM/s320/242121.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjKIygaNU6bgPQ_tt2rpVWyNyOnPiLSQu_a5XYFAZSQe1R7ks5ZFom9EZ0MnSeECF0h5LfcW2xHETLAg7LPH0GRGr_EaSpUoelzViLqKXQy5sYiU0zeIzNLjS61sP8Crdjkbgm62QGpkQy850tWsZKV5Uu7P2FOR5TjBTHY7yiooWQvqmpXlZVEXAF2Ql8K/s320/242122.jpg?w=1200&q=80'
+  ]},
+  { id:'p07', name:'Enfeite Pendurável Papai Noel', price:'19.99', desc:'Receba o Natal com um sorriso na porta!', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj1odeT_D__qAuDWkUBzK2PDOcjxWXolcfgEa-TNZoErP8Gt4vizg5AFvcZOB2UD6xKv4VlNQkVh0bEs3rtHbGaK7FiTb9NOjWXn880tiPQx8ydAcKOdjl3N5j9KZQWsPdM48rV6nE-s3OOpPsJbWtNdPX-fG4s88v_SdklxvkE4-eF_KiIpNRKm2xX5amx/s320/241061.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjSNVuke34yyQOA_IZvLZLmTodow_Ec4hLtAFCA52SFRIQYQcapgQLVHYlUmTs7klc7xFfLOpE0_1d1ks-kWI1bi1pNixjonCjRFLZuWIkkgbCndpa-rQbHdcpZkvLwb5aN732U9Sxf6ACzoAsbf7_DXKqpkd05Ma6rG0yuytxDtczOFTTmSczpdasmUhwn/s320/241287.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhhLKBwkc42CFC3LDBaSSkn-yNio-ll5hCKU78cbjqm1jQMedM9lS31FcgV4BIOCEvzxFiGBQtUzz2BT39R6LRZnV_ejc6sVq6zY61H3t8r35NulnIxVMtrKrhpYRIIqNdqVEnR8nfMaiuierhjvtaC5K0Bk3kLr64AhDxJoDortAxmV3KUz8Ul7Z-XZ18t/s320/241288.jpg?w=1200&q=80',
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjl1Da39ErgwwjZqyqnLmxyh9eqHY7ggLHpd_CReLT3PZ1KyxuAeqpKNkq7LtpfqQQj32FKm63aH2oVu6ZaBvAwGxi7Ug8HbCOuvi3HDZ5QUjIejtVaiOKtN82Z5mtslMtQ_Mk2sQ15A1pk_pEZLpKit4KV6jDRTT-oxeZqMB-qJfEgRaQYXWMQVI4mwv1B/s320/241290.jpg?w=1200&q=80',
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiyBzwFVtQQCYOK8EEyXg7dhnsVzwv2FYQQqhW316e82Udfng9thGNPGFVnZn89ZBgzulSOsPKjQLeRLRawT5RYbrGVFcLTDme9aOPe6LXXErWjQVLhbC-S52nG4pvuHv6toMIXjL88pLLXPxgpz1atJOY8Sy4PmYFO6YAqcXPPP45PBa2uYctu18QFD1LG/s320/241289.jpg?w=1200&q=80',
+
+  ]},
+  { id:'p08', name:'Enfeite Papai Noel Pernas Longas', price:'28.99', desc:'Decore sua casa com a alegria e o estilo único do Papai Noel de Pernas Longas!', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzTQENUXTIuIUSxD0MzMuSlJsGWup63VH5psVJkyufUWeXoCz0-vS71uku4AG8LhJyNZ92EfwgGvY-hOlHJV5z6WbO1fDWb6fqYSYiTaelbjX8XEwTIDGF15YKd5ucSSPvh1SdIcFAcBERL3yRT9oNy9fXHizS9XqaSsuv1A0WLIuVf5-vTkNkUpycH4V-/s320/241060.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7wJl0ZWiD_sD666lSlgGZhnkua13G8ZW3CYOxtiej0uwbuugYqyCb2nU0wGdSPxvp2PNz9NQ9RxevDraXayjfTc48wCv7jBjXFXHx86uZ8WduntdIgcjS4LOEJg6X9MUjUl1OhKwYLe3HJreYQLTprPhgnpf-SagUv3OmbGYpMh5idOKkwNT2XoBGUID_/s320/241601.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgJdUBIjS4XMwfWl632nQGudx6f0q-K3IkYZiAS4fAQMofKSw_jT8SNDB5poPbA7JTVKpOe-SDoe9L_Cwtv62g_ImrMvJYUwM0LzcY8idADp3BJ4ujNCB9ocp_TEG6uH7VnBGpUDOq0QzlC1EkOhRpYRJS0RS8o0gPQLkAW1z08SLR4xamBmGUz5oXdZxiG/s320/241602.jpg?w=1200&q=80'
+  ]},
+  { id:'p09', name:'Enfeite de Natal Boneco de Neve', price:'18.99', desc:'Ilumine sua decoração com o charme e a alegria deste Boneco de Neve.', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEge1n36phyphenhyphenm08DwwnRWayhXawYfiENr27K-AQdKKICAVZ68yHx1K4Ta0z008izvNN0gavfFtlb-9qOBWyCPsslORM-KAebnRVTlrB1ONezlhcUlSlP6OkKKH-BaR5T-B-WNeJMFG4skHbgZtRRckYjHThldMQ0oLiDNyvyf3nPh_dniesjsuEKEPw7fLLyZ/s320/241059.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhubfqv9QQkJnDvKBNTMkdUi1e8vRraBsARZtU5m7yRBzRJ_JDO2x2EE_LW3eGC48sdj31evxRmgIfJJeXeEZf0ijuhgHj_4xBUzwuV2i-DdTugxQ-5e1o1G5tkhzWW_q1CCuhYt2I_C9zt2w4x3Dk6HBkto1sis_eFeR0ec93mlZbKGVwj66EktkYxoJuY/s320/242093.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgpLDnRo97lilFUEYF6S0xyWu9MDvT0Zx9FTC3G-wtOuywiTnXeOMpGtEPLzerAECDvRZR_aTz09i4YARbotmrRHXoamV5cvns80DyQDiFlRTL4VMgATdF1kshHI5grZ5HY04Or9smNowDNKRYNV_2VIjNUy5KozrKImXOiQ533Jez_d-Wp1qw5cFbX22Bw/s320/241605.jpg?w=1200&q=80'
+  ]},
+  { id:'p10', name:'Papai Noel de Moto Iluminado', price:'18.99', desc:'O Papai Noel acelerou a entrega!', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2DKHCUEylbGSJT28FUHdM_v4xTgjyjKCbjfHjxecZX7-_okRKg4sXEQGFRoPheKZxeE6Xe_KpWlsi_W9VEHVAlXj0PVoIkLU2YPsLGN6CBzKteydKeaGkThnG1VPgejHnlY8a4_l4qb9RsSRPcrKwLzU9OlFAeKGSY9gfVoB1GJQnNKM7clisPAV2VQDF/s320/241058.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi_eiVt-Rtg-NyzCCIrLDh8COQcHL8nWyQWgKWbXcvPLy5_3LHmfVqZbd10Hl7YcR0_Nkq9DecoYzQg7xjB2aVxXksEzSU5daEGQhc8BXHqOZ166xufcczutp0bh5xbYFK4Lk40C6cagj9OAsiORjHKEFokwh6x1kek2FpQCNCPHuiksWuOf5Oypv8bnAbq/s320/241603.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEcpbkEove929_BEW6WudTGprMcSQP-8_9B247wkAcUJiGI_pLgsJ9VamhzLwa0Pm2wqrv_PmnQr4bILxYmNsoSnEyeN64jpXflvsBW4FYaoqIUmUArW6pLF8fk1hp3FJ8mm22UCmuZ_cc5SPtM_eIHoGdbwGPi_hE2S9GgMUPp2ls0779g6RwUfqxiYSB/s320/241604.jpg?w=1200&q=80'
+  ]},
+  { id:'p11', name:'Guirlanda de Natal Papai Noel com Mensagem "Feliz Natal"!', price:'28.99', desc:'A recepção mais calorosa para o seu Natal começa na porta!', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjaGRA7T-FQn3YrbiC5NssKbnK2pOzGRBB66OPsRmZaM9CofA4ekuPeWLzD5BnygD885Ozx8cyoyyuhupTUcKXu1M2_xA85HrcuIS7D8S23-5NL8rrbqywvwH-zQ0bJ0asI-y-6jWTZr1tXCLIcS7eEDNomnkXpuNl0Db1fLp8jiDakfCJ4T46yz5aLxYaN/s320/241056.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDi5g9LDIcfWXRcZ24Orl_WDVVqgy1swLPJu0MVNTMpc6VFu16PY-TnYNICQxXY3Ok2N2xLnjBhqA2nF4yTDoh7G-SFi55Lv6nenVHzmANNT1kc2Vg1-GrfUhK5W4pDQOqsFOr-sTUWVpNLumwxI8FAAfjhKDpLZrrMowvv8cGsF7XKc7MFaM9M0ARkBcm/s320/241595.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAEXV_nGpbR96zqxj5yg_psHq0a8dZayPofoYH0mDy22bTnHLXoOfGMhuL-HfIYX3ZTUyFIbPL2S4iAwbqDk1DAXccyeClQEfIE9I3xYtzZ5wOoup3kmcPKSCwHxkNcvYd2DDBNJzlL6DUL8uToUwhNEhlpcsyrnt10MmceUfyNv15BTEFtDGkp3iuT8V2/s320/241596.jpg?w=1200&q=80',
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh6IyPkXXPiLNpkutBTPV_VzKaS8VWS2T8ouT1aUdcveBac0S8X6MydIwYXq0TzSAkvM2bi-ef5pVuPEsMins_1zbevyn7DrPffm6BZ-hrt_cexiM5y8B483g6HUskoC6ZpPtoYrkvOb0S91UcBD3q07NVIJoAu_a79X_3qtkMWRr61P251l24VhEevqlF_/s320/241597.jpg?w=1200&q=80',
+
+  ]},
+  { id:'p12', name:'Cordão de Pisca-Pisca de LED (300 lâmp.) 8 Funções, 20 Metros', price:'49.99', desc:'Ilumine seu Natal com o máximo de brilho e cores!', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiwtKZ5dkD5YbHUjrxLEvzgFCuNpEOoj2jsUzpIDgxwlKlGaYbL1JarY93TmcZAhUzxopchApjUpe7etnQH8_houWEjDh2h4S2RvCEsxUuCk0ySFNZi0CIltmG2C0d3K5m56TuVMwmBaJY6ITONON7OtKHb6enW_Ho3HGYC5KomdklrqThsmhIO1E0z4KNC/s320/241055.jpg',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEixByFiH0t5FdVBvH76_XUzPmH_QpdxBtZyz6-tGtitmJ-1MkBUl2C4ImJ68wia3hdX0r_LqHFqCjCxOwJbs5xhR8kkEQ7OwnJc4VX5vys-Qi8gMkxPzx8W9JIc3M6jrz0skhe5SZjclpB7KL1EMk1BNBypG2zTdonK-fgqFzD9IKp3EKdqjO9DnyYNeF-5/s320/242104.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4IiP532pfOHhglPadEc3aTJ1y_zYC7HjZuYCQ3ljMKCM29jDau1rO_0tfDMOyo1rB2KVLLZVuO6mQF3JvERVBo7UAexTNNhGU5PgkOQ9Sc6IeFBYYFfCbxmk7Xf35NmsvmdNh1dc2FOAQrqnK3Exfr6oJxGeo4ppSelfC2-QeATyDjImT46BkmleWWNrU/s320/242105.jpg?w=1200&q=80',
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjdXNHrhBV2cydV00QtpdhavzB7YJjAiVkGVL4sPtBvF3AxbqZIpVQcS_IggRuqN4xlUtOBdo1kJfx0AGJVhOBqnYqx51Ss2MQuczFaC9DXk9lI2s_asAF9ZMAeaaaS8aXyfxt01_v5yUPJ1h9FzIiKmv323Mv8FcY0hIp_Mj-bICS7FeLtyJA5psMXtaug/s320/242106.jpg?w=1200&q=80'
+
+
+  ]},
+  { id:'p13', name:'Kit 3 Flores de Natal Vermelhas - Com Glitter 10cm', price:'14.99', desc:'Adicione um toque de luxo e brilho á sua árvore de Natal!', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2tqbkV2HnTY9G6kGyoT7ajuVxZDZef8a_xPizSXip-G1kjneBGKyPLcsm9mhTgumS__ZADSXVS4MQQtetnHej_6Acui4Ps83JLJU-3dkDSqkmF7vEIhIREw1vkAUAu_u8n77J7-vb34OcA1L2XxOGMOAts9QnXmRmgiKVA8T8ugJ1iHYnVf8X2NBND4-S/s320/241054.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi1s1JkJRJVFCS6v8ovLyBfgYP7r-hgxO1UJ8QBWnWmqG9izeRmQEwdEt54bT1ZSyMoB7WVv5pxpxGWHNlbdNV16dUp8O1RBq9rl-eaXQf2IzILTjmvyN-gqlGZ7JGouN5GvkbFmVvjlbQxGlvQ-RSYNgzAi5MmjQ_EUdyrevAsWmJocUiycofOy29w6IUi/s320/241574.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEii4aQH0n0uW8B5WUIcMgjAohJ0Rq0a_sEb1U56NpPPiECjOlS50pKxR4CGgOdflAZNkwZJttMClD8Z_vuyXAvaKt9LhaNX8Wg5bDkA8Kn7t_Nv6WQ14XHnfa1DAC7MOfTFf4eBy88IMuYB3m2-wjkXdCsDc99bKwXdnx8FdwWyNr6wBo3JcjS2Vo9GqNzn/s320/241575.jpg?w=1200&q=80',
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi2ksf9EAmbvQes8IpJqeb13Mzvi5IFCmh7_jPse16vDz92Q6QoA8qPiW1bba3Mf9cHBNLrplBlUnY6Ev5o6YUUJtxmz3kjYf-a2pe6oYrbsJtyPMWN_dpfgjqIkO_53bs3TJzRpVgz4rW-Vdfc_W0M4Bc4oD-BKPVN0N5k_3dWPu-Dq006cZ_S14cMXNOv/s320/241576.jpg?w=1200&q=80'
+  ]},
+  { id:'p14', name:'Fita Laço de Natal Vermelho e Dourado - 5cm x 3 Metros', price:'18.99', desc:'O toque de luxo que faltava nos seus presentes e decorações.', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPGQLkKuu7KCiALUXtR2GGjB3AJORAt7T2j1htIl-ZQRPpyL1JKHRFq1u8rBihGhiQvWyASR7p9mUYg-IhffKbY5Ghv_U5MUEW89i9CftHcqR-wWv_ISggajGvgw23RU1yjIxwcZo1BImBYCWK_mkn_ym5rP7ZT-GBnNNum6Q3oi3oWz-EH68LDna66R80/s320/241053.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgpwoMfAYxRrwUrIEUzT0XLLgJEvPUTkGGDhoUtr2eGGWlGeLeJbuSguNYpJcSYvZd11vgJCwIXjch5NFjZk2W-fmciAIXKAljcTSao_kbWYTCQWe4CpeG8pQ1GnlmzTbKrXaQcFxSTFk2HP6WBnAHAOjtZneKooB_yMFA3_FqYFO-V-YkKjTewuc5Y2DyI/s320/242136.jpg?w=1200&q=80',
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh70WxSuUd4lr2-J5Y_aK1w0zqBPuWrxkUZUUEoomSqzoBlgMn_SkDU1S3uE9JHYNHjM36ZppKAcbekj8ik5uAUdmVHC1z5ZwMuSnaB1PrFcERjhG4mDtYJeAPJ9ZsxksvjDA1BNX9qLE3JCPr7V5LOuzAIA6SggKYv6U5ZEUW1wiE3sMunwh-9Sbkk0A_G/s320/242137.jpg?w=1200&q=80',
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgpwoMfAYxRrwUrIEUzT0XLLgJEvPUTkGGDhoUtr2eGGWlGeLeJbuSguNYpJcSYvZd11vgJCwIXjch5NFjZk2W-fmciAIXKAljcTSao_kbWYTCQWe4CpeG8pQ1GnlmzTbKrXaQcFxSTFk2HP6WBnAHAOjtZneKooB_yMFA3_FqYFO-V-YkKjTewuc5Y2DyI/s320/242136.jpg?w=1200&q=80'
+  ]},
+  { id:'p15', name:'Enfeite de Natal em Madeira - Fé, Amor, Alegria, Esperança! 35cm x 19cm', price:'34.99', desc:'Decore com os verdadeiros sentimentos do Natal.', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjXzuINzmvlPCep6lb8DWOMCgH1EVnfvGNRjvStRKV2W0vejZ3zlv9Z03Kyu8fActyxnAxna444glTWwe6e8NA2SQvaWm76xMJPyieKoryxWOOrxIeRFJHGFPH2Sx-59Q8smyZmAUERH3U-p3bylmH4OGBweW1aQ2ndz3SpSiEN02Fm8105qBYvFDWG2GiN/s320/241052.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgXSEbnUB3Saqe4NP4ZvSWmze9mt3h5W0FWvWz4GxeLwRsY5ougeDoP8umKglxp3GfYyrqqVVjyL7z8EaDlHy38M2SGsAUnMKJG0TeRW2Bu7JP5kpvrkFBaDyEYcOwdM6twhDU9BmVjsWgbDvPKA9GtVmeLLyhHx-X4_SKLHC7ao5_mWoFTmed05ixsOqsX/s320/241598.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiLP3bUWJp3b8unISquzqYgToAOpQ9My9fbGBSVv46_71FxM5EHUi5p-kCPoRjmoH-0JqqwqPoRYgU4PY3NeqSIOxmosLLn_pU-j3YxMhyNr2PfQZl5RFLX4Cxs9FwlCawIiSKE9UKcF7e-T4bUsmg6_ZVuqY22z8oCwp-ru3IuTPbj-IeC12US_AthtmZ_/s320/241599.jpg?w=1200&q=80',
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhmEyxDB0ispFdvRR1jy96MiV4wqiVAuAs04OQef3-Gipl1q4588pLsVrUyB2LbiI7CuaOaBb7mJ_VODvgwLYNyeIzrZm0z5O5EEDqDbaIqrGKbLz5iAOZl789EyNclRsDATsPdl1F4TCZBSn5cht9bJGgT4Yuodp7lVt3Rg4gqN_4RSgq4RbZaHdzcq2C2/s320/241600.jpg?w=1200&q=80'
+  ]},
+  { id:'p16', name:'Pisca Pisca (Pisca Arroz) 100 Leds Coloridos 3,8 Metros', price:'14.99', desc:'Ilumine o seu Natal com o charme do Pisca-Pisca Clássico', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgvRVjGbJ0wSquRJetP1uInZ108_H3reEVgHvs4zrX3unGVCePwYuerEHZTWEbbomOyOBgczrmvH-rvIPdkFz9H7z6_-lLDA4OBypW7X92p4D8lsaZJY-6vBq0nWEW50kmnrfGdTYOuGUMFnLQumsZS4-I6q_2fSURU4l_0j3CQFUb8xye4dnEvkrhUv4WR/s320/241051.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgc0Kk47u8uAKW6UgzvvKVJ7Uyft7WoEuUHg80Cmjx1gthHtXumlUpZPGI-xB0-UHUqNBcAdas_nVMRpgqycVyNTBOLNrcmw2dMgJTBFwR3NXdGoNAu07EPscJhgTiJR6cWZRRuVhqpdaaudpzGb2JHW_btDxIefSOC_Pir5_WRETmWtoXiC_BJuAXillLL/s320/242127.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0qNku-QZcWWp4AoNqzbCRgPTfUC0Rucu_ZBiBSVbk_1xvgSA-7LFLUpFsFlQPTuTIn4zjNf8EYemuvoTx2q65xi7GQ1-TBePG2Zw4NrKrbQvIt9X0gSfvh-bVGfcAjOPRoWmysOCvdUNLptgOtpc0zWZ-kD_e3pw6HvXuKjEQbD3E5ARcIZWR9VzWvZ9J/s320/242128.jpg?w=1200&q=80',
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgBMf1fx9NaXg0T4f3DdMRIADaljaQRt8235MVjOGf2DvYPjto-f9s_s6Mdpi2Z9-6AiGJFrm_SBbEWfRb7ZDOcQsNcRVqndlw683NC2qpeI8DZRxTRRSEQ4X-YdoU9AChHgTpdXQivQPUoq0V3-7Yny3LnbLa9Xszy1LSNeasQFL-hs6RErGbu5zV5YIOb/s320/242126.jpg?w=1200&q=80'
+  ]},
+  { id:'p17', name:'Fita Decorativa Bordô Com Glitter - 2,5cm x 2,70 metros', price:'8.99', desc:'Elegância e sofisticação para os seus presentes de Natal.', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjUdsR-vKTppzBKCwrUm7mtEK-40TEGqbpxgrqNRzFIBve2Qulri3RJiz7kF7Nq3UqC4EPH4lyCJ2muHHLbmj0505WF9YAzzSKKHyRDGDL-Mq52_OdEqaDk76r5Rbz-s6gzxwiW54KXAu-uvLGyIDM-uK9k5lOcc2orAZRfqbPblDU5-0j5SCpQqvCYrawS/s320/241050.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiRA4cmkkUE6h3yvYU0LWs6UmdkEdvBmcKSkN8oQbcFBF55jbxAUDHPvxQ9Cj4jvDxcrf6AfnUr2g-h1SQYFgzMgtlrkkMaFWzzs_mUEt9folLxz31FXx93j7Eaib0N7azilGSXEUSO9xTFz19I_1DXZiLzN2OTPIfjdrlgHGGFSI3zIlm0XkRF_8irvrzV/s320/242139.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjSTuRUYZESNwoIQZi3IWxm4f2YZK1VMcnuwVugniz6Fzak3Ewbua_TE1B8z9C6GlzS_8UIGpxa1tzT-1tgIkqSmlK_vrBKwmaDd_1DDj3Ilxa7AYPVw9xLVR6J3_MQoA036x4IM-Aq9lAVQrlwPNMI3ytRKb0vw0f00Rgi9c7WWUuyrgf0T7FjBlsdRxud/s320/242138.jpg?w=1200&q=80',
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4tnngtdCBXzN-oZDwOrHxawmaF6IFAjBs8uF6E6h8VfDdajaV-YM0KmA2AI66FOhfCvZg-wpcSXcBvNbnmvMHTOsqyaqKSxLm5-yy8xwKOYKjSqhKgP1qYKfmpGaqMJh2TqjuJUsVSir-GypIb2eGzk_njoORtUE-vMHPkSNB_Skkq9idKOoyOuC6hC2y/s320/242140.jpg?w=1200&q=80'
+  ]},
+  { id:'p18', name:'Placa Decorativa Natalina - Mensagem de Esperança e Sonhos!', price:'28.99', desc:'Decore com o que realmente imporrta e inspire o seu Natal.', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjJSp7sv_6xehx_sOQ6XgvT2FdUzRUwtNIPKxvJ2Wn5BUgNnSYG-SWs6wjcLcBQtkl6AHKTMG85rsRMRepSaNoftSS1lhNjCve1RHX96IBin8u83eTnC08wRrjsRFISrzzA8NtarTpENP_h8rZJNvQ1DU4ZRslUrOU-Bba9iPPtrHzwHlKigdUVcHIFLirh/s320/241049.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjJSp7sv_6xehx_sOQ6XgvT2FdUzRUwtNIPKxvJ2Wn5BUgNnSYG-SWs6wjcLcBQtkl6AHKTMG85rsRMRepSaNoftSS1lhNjCve1RHX96IBin8u83eTnC08wRrjsRFISrzzA8NtarTpENP_h8rZJNvQ1DU4ZRslUrOU-Bba9iPPtrHzwHlKigdUVcHIFLirh/s320/241049.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjJSp7sv_6xehx_sOQ6XgvT2FdUzRUwtNIPKxvJ2Wn5BUgNnSYG-SWs6wjcLcBQtkl6AHKTMG85rsRMRepSaNoftSS1lhNjCve1RHX96IBin8u83eTnC08wRrjsRFISrzzA8NtarTpENP_h8rZJNvQ1DU4ZRslUrOU-Bba9iPPtrHzwHlKigdUVcHIFLirh/s320/241049.jpg?w=1200&q=80'
+  ]},
+  { id:'p19', name:'Prato Decorativo de Natal em Plástico - Linha Luxo Estrela Dourada 33x33cm.', price:'28.99', desc:'Sirva a ceia com a elegância que o Natal merece!', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgkyI5dAbWo5AH-9tWepZaiD5CK1To74CtkShaz5wjbvXaAblJGBVsYMCsevVZUTwvj4ZhCzTd6yjRxLaQGh7mI7Mm8Wt8NISllEr6sOh-Vq1ly7zsLS-ETzCzIrVqof5eiCC1iNCYhpyTMWxu49cURdokVhEq0daK2WM5rzOsLv_cQGyKAkSxKTp4s5o6U/s320/241048.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi9Ob8CVNUcrq4sFkMAhmznUhuP6Xad0odWD-XWDqrny-VJxKBrYOiVBUy3uhEI9x__-UBn7hC99kTa9vlTIMhmx1ieDAi4OcuWMCF9jlY3CdzWbmC7KaQ_cYL7G2jClKlL89zTo2wAZG7f8q2PGO61og_fHJj6SlE5cqxMWJFQ2Hu8g1uSDIUXKQFnalei/s320/242130.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0VJ9zZRMcsD-MeiF5vYWA_EVH5_ktjnNxsPpeeIoJDHD4B9M_PEfae0GK4srWEzpVFbmWuXSQ6oiIg3Zlq9kCwgiR0j4ZbxyEwX5J8oA6YFtrmTN3P_dQnyshZshnbaxjfbDrA9OHcu6PMWPfpTwdeYsj3HvXoP64rALo7JgjWtSuC0Z7Z-3WjZ6mKJq_/s320/242131.jpg?w=1200&q=80'
+  ]},
+  { id:'p20', name:'Cordão Pisca-Pisca de Led Azul - 12 Metros, 8 Funções', price:'35.99', desc:'Crie uma atmosfera de inverno mágica com luzes azuis intensas.', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhg8Z1Dj8_Jj96m6YKoh9w4NG7a_6nPHKr_me26Ach8MPmFuJt2ybzO5sOwkkwphIvA6ZofAxj5vb7l077NHClYl-lGJJiY9BG3MMuvQZMmcnWPpvuFBKrRnns9fBstrUhjBgTG4W9ryPaahZcDVuwO0pes5X5iX2OTqRz7OiD-smLY3GPC5QCWSGs2FqH7/s320/241047.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhJAR9vanM20xdaMO9ovWt-uTaRyaK_DVjlDMocJ7EwTpQqTijAlVHGdeklCGA_2OXs0zBDRj8CzSjYo3F-Nj-XEY7VkjHpuXJ8_qtd0uuO4-Dqa8dn5RlCxBbTAMvNXQVdllbqknVuQklevs_3ncRBjVtK7Fi9ndODjkPrYwwKDw3PT0tAeF_a10lA_EKv/s320/242095.jpg?w=1200&q=80',
+      
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0UH4T7R-pHIe_waRZ5kqD0qtNExLCff23pUutHzP-UVXTDZhbpgthdryshWtE48isFvPROj5__LGOzwOUcs8F1vWXdLraTt_sD3jrEFiGLeXcHJHbBrXocrU6Ldsb1XsWhEkcmf0OvBaBVpmisbL0E1pA7OeC1D61csQfZz25Q0QpxR-Anj6PPSV9l7SZ/s320/242097.jpg?w=1200&q=80',
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivVpDnPGvrGA2BmP_9n1bqZfPLEfJa0wNsK9OQpJObdugyB8h3RFJ11bL2zvTP3xtxDns-2bv6jRfzK_wRM9yijS52qYusnMZV3fBX94MjHPSmgpwIvGG9kDDjgCnb-vQkezUkCIS3-oAh2ryuVFrLBCBJZa_zpwkuSePWkftPWttB7wJlXOf-muJYPcDm/s320/242096.jpg?w=1200&q=80'
+  ]},
+
+  { id:'p20', name:'Cordão de Led Metal Em Esferas Com 15 Lamp. Branco Quente - 3 Metros', price:'28.99', desc:'Brilho sutil e elegância para sua decoração de Natal!', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjXzuINzmvlPCep6lb8DWOMCgH1EVnfvGNRjvStRKV2W0vejZ3zlv9Z03Kyu8fActyxnAxna444glTWwe6e8NA2SQvaWm76xMJPyieKoryxWOOrxIeRFJHGFPH2Sx-59Q8smyZmAUERH3U-p3bylmH4OGBweW1aQ2ndz3SpSiEN02Fm8105qBYvFDWG2GiN/s320/241052.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgXSEbnUB3Saqe4NP4ZvSWmze9mt3h5W0FWvWz4GxeLwRsY5ougeDoP8umKglxp3GfYyrqqVVjyL7z8EaDlHy38M2SGsAUnMKJG0TeRW2Bu7JP5kpvrkFBaDyEYcOwdM6twhDU9BmVjsWgbDvPKA9GtVmeLLyhHx-X4_SKLHC7ao5_mWoFTmed05ixsOqsX/s320/241598.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiLP3bUWJp3b8unISquzqYgToAOpQ9My9fbGBSVv46_71FxM5EHUi5p-kCPoRjmoH-0JqqwqPoRYgU4PY3NeqSIOxmosLLn_pU-j3YxMhyNr2PfQZl5RFLX4Cxs9FwlCawIiSKE9UKcF7e-T4bUsmg6_ZVuqY22z8oCwp-ru3IuTPbj-IeC12US_AthtmZ_/s320/241599.jpg?w=1200&q=80',
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhmEyxDB0ispFdvRR1jy96MiV4wqiVAuAs04OQef3-Gipl1q4588pLsVrUyB2LbiI7CuaOaBb7mJ_VODvgwLYNyeIzrZm0z5O5EEDqDbaIqrGKbLz5iAOZl789EyNclRsDATsPdl1F4TCZBSn5cht9bJGgT4Yuodp7lVt3Rg4gqN_4RSgq4RbZaHdzcq2C2/s320/241600.jpg?w=1200&q=80'
+  ]},
+
+
+  { id:'p22', name:'Fita Aramada de Luxo com Glitter - 3,8cm x 3 Metros', price:'9.99', desc:'Crie laços perfeitos e volumosos que não desmancham!', images:[
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgm9C5vLNE0hRpr7WspRXlOfeyJ6zceln6Y-QNgQE6u8IoQkBVf9u7zxH3-UZ0bMT8fvlxNO_PcJ9tA0LeU9EFF3M1_RRdij48S5qKg1TTu38n9zWpTN5nEmsInEj3zCEDwO01qMh74OqHLB4V_Un3maM1h9EqLod7oQ9X_e3V9z_cImLMRBo4Om07tleoj/s320/241046.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh5Ciz4YqgzUs3JVQAqXn1qjPZKZI3TcR_9985GobHPVWKgouPHF1THp9ivXWuWQysuGb2TLVOGG07iYE8-lMDF5e_jXrnQD-ojAsdGwiZo4THbgPNHvcAGRWAJk8XqzV4LGyWwHwMntdbHnXPFC9PwSsfrKYR3Rdk6OXsPbFSgjOYUWHCejyogBoIV21gD/s320/242132.jpg?w=1200&q=80',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgnYSC4BX4MmweuqBNe2HnmF1IpD4k586OTGzMQXwPjeQnTi7-CDcTeG7cuiAPrwrRqPItM3NIzFghjKwcZMr8v1i0aTOIDWi5eLkqV2M691eWV-sb-xlQ2HNB2oftGy68rm_JYHoAninBjGQmkrT6VkWArEF_e9hPCp6MfL6CFx7vkBaHDi0jBTou-At6D/s320/242133.jpg?w=1200&q=80',
+
+'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEikumYvkVsPLcSDYC4ExPLfkLfEnkL14xo4X6yZzZAaXSonVksY6AQucC4IpANVoA6MYfCbEf7QBVRrFx39Gv4hmqvZYTMjcl6SqsY1MPytXcOHnpZe4q-V0JAfW4_UhmZPaUBMpxJPJ1Zubk025NgxazsSD0Jg3vn-uiLdr0Nklhfxy7MLZeylR8wsFcHS/s320/242134.jpg?w=1200&q=80'
+  ]},
+];
+/* ========================= End EDIT BLOCK ========================= */
+
+const waNumber = '5516981394815'; // WhatsApp: +55 16 98139-4815 (keep as digits)
+
+/* Render products */
+const mainGrid = document.getElementById('main');
+function formatPrice(x){ return Number(x).toLocaleString('pt-BR',{minimumFractionDigits:2})}
+function renderProducts(){
+  mainGrid.innerHTML = '';
+  products.forEach(p=>{
+    const img = (p.images && p.images[0]) ? p.images[0] : '';
+    const card = document.createElement('section');
+    card.className = 'produto';
+    card.innerHTML = `
+      <img src="${img}" alt="${p.name}" loading="lazy">
+      <h3>${p.name}</h3>
+      <p>${p.desc || ''}</p>
+      <div class="preco">R$ ${formatPrice(p.price)}</div>
+      <div class="btns">
+        <a class="btn" data-id="${p.id}" href="#" onclick="openProduct(event,'${p.id}')">Ver mais</a>
+        <a class="btn white" href="https://wa.me/${waNumber}?text=${encodeURIComponent('Olá, quero comprar: '+p.name)}" target="_blank">Comprar (WhatsApp)</a>
+      </div>
+    `;
+    mainGrid.appendChild(card);
+  });
+}
+
+/* Overlay logic */
+const overlay = document.getElementById('overlay');
+const carouselInner = document.getElementById('carouselInner');
+const thumbs = document.getElementById('thumbs');
+const videoEmbed = document.getElementById('videoEmbed');
+const detailName = document.getElementById('detailName');
+const detailPrice = document.getElementById('detailPrice');
+const detailDesc = document.getElementById('detailDesc');
+let currentProduct = null;
+let slideIndex = 0;
+
+function openProduct(e,id){
+  if(e) e.preventDefault();
+  const p = products.find(x=>x.id===id);
+  if(!p) return alert('Produto não encontrado');
+  currentProduct = p;
+  detailName.textContent = p.name;
+  detailPrice.textContent = 'R$ ' + formatPrice(p.price);
+  detailDesc.textContent = p.desc || '';
+  overlay.style.display = 'flex';
+  overlay.setAttribute('aria-hidden','false');
+  document.getElementById('overlayTitle').textContent = p.name;
+  // build carousel (fill to 6 images)
+  const imgs = (p.images && p.images.length>0) ? p.images.slice() : [''];
+  while(imgs.length < 6) imgs.push(imgs[imgs.length % imgs.length]);
+  carouselInner.innerHTML = imgs.map(src=>`<img src="${src}" alt="${p.name}" loading="lazy">`).join('');
+  thumbs.innerHTML = imgs.map((src,i)=>`<img src="${src}" data-idx="${i}" alt="thumb${i}" loading="lazy">`).join('');
+  videoEmbed.src = p.video ? p.video : '';
+  // thumbs click
+  thumbs.querySelectorAll('img').forEach((t,i)=> t.addEventListener('click', ()=>{ slideIndex = i; updateCarousel(); }));
+  slideIndex = 0; updateCarousel();
+  // focus on overlay
+  document.getElementById('btnBack').focus();
+}
+
+function updateCarousel(){
+  const first = carouselInner.children[0];
+  const width = first ? first.clientWidth : 560;
+  carouselInner.style.transform = `translateX(-${slideIndex * width}px)`;
+  thumbs.querySelectorAll('img').forEach((t,i)=> t.classList.toggle('active', i===slideIndex));
+}
+
+document.getElementById('prevBtn').addEventListener('click', ()=> {
+  const total = carouselInner.children.length || 1;
+  slideIndex = (slideIndex - 1 + total) % total;
+  updateCarousel();
+});
+document.getElementById('nextBtn').addEventListener('click', ()=> {
+  const total = carouselInner.children.length || 1;
+  slideIndex = (slideIndex + 1) % total;
+  updateCarousel();
+});
+document.getElementById('btnBack').addEventListener('click', ()=> closeOverlay());
+function closeOverlay(){ overlay.style.display='none'; overlay.setAttribute('aria-hidden','true'); videoEmbed.src=''; }
+
+/* Pedido -> WhatsApp com detalhes do formulário do overlay */
+document.getElementById('btnPedir').addEventListener('click', ()=>{
+  if(!currentProduct) return alert('Selecione um produto');
+  const modelo = document.getElementById('optModelo').value.trim();
+  const cor = document.getElementById('optCor').value.trim();
+  const tamanho = document.getElementById('optTamanho').value.trim();
+  const numero = document.getElementById('optNumero').value.trim() || '-';
+  const quantidade = document.getElementById('optQuantidade').value || '1';
+  const lines = [
+    'Olá! Gostaria de fazer um pedido:',
+    `Produto: ${currentProduct.name}`,
+    `Preço: R$ ${formatPrice(currentProduct.price)}`,
+    `Modelo: ${modelo}`,
+    `Cor: ${cor}`,
+    `Tamanho: ${tamanho}`,
+    `Observação/Número: ${numero}`,
+    `Quantidade: ${quantidade}`
+  ];
+  const text = encodeURIComponent(lines.join('\n'));
+  window.open(`https://wa.me/${waNumber}?text=${text}`, '_blank');
+});
+
+/* Contact form at footer -> WhatsApp */
+document.getElementById('sendContact').addEventListener('click', ()=>{
+  const name = document.getElementById('cname').value.trim();
+  const phone = document.getElementById('cphone').value.trim();
+  const email = document.getElementById('cemail').value.trim();
+  const msg = document.getElementById('cmessage').value.trim();
+  if(!name || !phone || !msg) return alert('Preencha nome, telefone e mensagem.');
+  const text = encodeURIComponent(`Contato via site:\nNome: ${name}\nTelefone: ${phone}\nE-mail: ${email}\nMensagem: ${msg}`);
+  window.open(`https://wa.me/${waNumber}?text=${text}`, '_blank');
+});
+
+/* esc ou clique fora fecha overlay */
+document.addEventListener('keydown', (e)=> { if(e.key==='Escape' && overlay.style.display==='flex') closeOverlay(); });
+overlay.addEventListener('click', (e)=> { if(e.target===overlay) closeOverlay(); });
+
+/* init */
+renderProducts();
+</script>
+</body>
+</html>
